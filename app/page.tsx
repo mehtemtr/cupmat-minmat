@@ -347,6 +347,14 @@ export default function EntryPage() {
         if (!banners.includes("singapore_deepavali")) banners.push("singapore_deepavali");
       }
 
+      // 3 Aralık 2026 Perşembe: Dünya Engelliler Günü (International Day of Persons with Disabilities • BM / UN Global Awareness Day)
+      // 2 Aralık 2026 20:00:00 (TR Saati / UTC+3) - 4 Aralık 2026 09:00:00 (TR Saati / UTC+3, global saat dilimlerini kapsayacak şekilde)
+      const dec3DisabilityStart = new Date("2026-12-02T20:00:00+03:00").getTime();
+      const dec3DisabilityEnd = new Date("2026-12-04T09:00:00+03:00").getTime();
+      if ((nowTime >= dec3DisabilityStart && nowTime <= dec3DisabilityEnd) || (year === 2026 && month === 11 && date === 3)) {
+        if (!banners.includes("world_disability_day")) banners.push("world_disability_day");
+      }
+
       // 26 Kasım 2026 Perşembe: Şükran Günü (Thanksgiving Day - ABD, Brezilya, Hollanda/Leiden, Karayipler & Dünya)
       // 25 Kasım 2026 20:00:00 (TR Saati / UTC+3) - 27 Kasım 2026 09:00:00 (TR Saati / UTC+3, ABD saat dilimlerini kapsayacak şekilde)
       const nov26ThanksgivingStart = new Date("2026-11-25T20:00:00+03:00").getTime();
@@ -556,6 +564,174 @@ export default function EntryPage() {
 
 
         {/* Minlan Countdown Section */}
+
+        {/* 3 Aralık Dünya Engelliler Günü (International Day of Persons with Disabilities • BM / UN Farkındalık Günü) Banner */}
+        {(activeBanners.includes("world_disability_day") || activeBanners.includes("engelliler_gunu") || activeBanners.includes("engelliler") || activeBanners.includes("3aralik") || activeBanners.includes("disability_day")) && (
+          <div className="w-full mb-12 relative group rounded-3xl overflow-hidden border border-violet-500/50 bg-gradient-to-r from-violet-950/65 via-[#070b14]/95 to-cyan-950/55 p-6 sm:p-8 backdrop-blur-md shadow-[0_0_55px_rgba(139,92,246,0.28)] transition duration-500 hover:border-purple-400/85">
+            <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-r from-violet-500/35 via-purple-400/25 to-cyan-500/35 opacity-25 blur transition duration-500 group-hover:opacity-45" />
+            <div className="relative flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+
+              {/* Awareness Visual */}
+              <div className="w-full md:w-[45%] flex justify-center relative">
+                <div className="relative w-full aspect-square max-w-[420px] rounded-2xl overflow-hidden border border-violet-400/50 shadow-[0_0_35px_rgba(139,92,246,0.32)] bg-zinc-900 group-hover:scale-[1.01] transition-transform duration-300">
+                  <img
+                    src="/world_disability_day_2026.jpg"
+                    alt="3 Aralık Dünya Engelliler Günü • International Day of Persons with Disabilities"
+                    className="w-full h-full object-cover select-none pointer-events-none"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#04080e]/35 via-transparent to-transparent pointer-events-none" />
+                </div>
+              </div>
+
+              {/* Multilingual Message */}
+              <div className="w-full md:w-[55%] text-center md:text-left flex flex-col justify-center">
+                <span className="inline-flex self-center md:self-start items-center gap-1.5 rounded-full border border-violet-400/50 bg-violet-500/15 px-3.5 py-1 text-xs font-black text-violet-200 tracking-wider uppercase mb-3.5 select-none animate-pulse">
+                  {locale === "tr"
+                    ? "💜♿ 3 ARALIK DÜNYA ENGELLİLER GÜNÜ • FARKINDALIK, EŞİTLİK & DAYANIŞMA"
+                    : locale === "es"
+                    ? "💜♿ 3 DE DICIEMBRE • DÍA INTERNACIONAL DE LAS PERSONAS CON DISCAPACIDAD"
+                    : locale === "fr"
+                    ? "💜♿ 3 DÉCEMBRE • JOURNÉE INTERNATIONALE DES PERSONNES HANDICAPÉES"
+                    : locale === "de"
+                    ? "💜♿ 3. DEZEMBER • INTERNATIONALER TAG DER MENSCHEN MIT BEHINDERUNG"
+                    : locale === "it"
+                    ? "💜♿ 3 DICEMBRE • GIORNATA INTERNAZIONALE DELLE PERSONE CON DISABILITÀ"
+                    : locale === "pt"
+                    ? "💜♿ 3 DE DEZEMBRO • DIA INTERNACIONAL DAS PESSOAS COM DEFICIÊNCIA"
+                    : locale === "ko"
+                    ? "💜♿ 12월 3일 • 세계 장애인의 날 (포용과 평등, 접근성의 날)"
+                    : locale === "ar"
+                    ? "💜♿ 3 ديسمبر • اليوم العالمي للأشخاص ذوي الإعاقة • الوعي والشمولية"
+                    : "💜♿ DECEMBER 3 • INTERNATIONAL DAY OF PERSONS WITH DISABILITIES"}
+                </span>
+
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white leading-tight mb-3">
+                  {locale === "tr" ? (
+                    <>
+                      {`Engelleri Birlikte Aşalım, Eşit Bir Gelecek Kuralım:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-200 to-cyan-200">
+                        {`3 Aralık Dünya Engelliler Günü: Engel Yok, Birlikte Güçlüyüz! 💜✨`}
+                      </span>
+                    </>
+                  ) : locale === "es" ? (
+                    <>
+                      {`Superando Barreras, Construyendo un Futuro Inclusivo:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-200 to-cyan-200">
+                        {`3 de Diciembre: ¡Sin Límites, Juntos Somos Más Fuertes! 💜✨`}
+                      </span>
+                    </>
+                  ) : locale === "fr" ? (
+                    <>
+                      {`Briser les Barrières, Bâtir un Avenir Inclusif :`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-200 to-cyan-200">
+                        {`3 Décembre : Ensemble, Plus Forts et Sans Obstacles ! 💜✨`}
+                      </span>
+                    </>
+                  ) : locale === "de" ? (
+                    <>
+                      {`Barrieren Abbauen, Inklusion Gemeinsam Leben:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-200 to-cyan-200">
+                        {`3. Dezember: Ohne Grenzen, Gemeinsam Stark! 💜✨`}
+                      </span>
+                    </>
+                  ) : locale === "it" ? (
+                    <>
+                      {`Abbattere le Barriere, Costruire un Futuro Inclusivo:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-200 to-cyan-200">
+                        {`3 Dicembre: Oltre Ogni Limite, Più Forti Insieme! 💜✨`}
+                      </span>
+                    </>
+                  ) : locale === "pt" ? (
+                    <>
+                      {`Quebrando Barreiras, Construindo um Futuro Acessível:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-200 to-cyan-200">
+                        {`3 de Dezembro: Sem Limites, Juntos Somos Mais Fortes! 💜✨`}
+                      </span>
+                    </>
+                  ) : locale === "ko" ? (
+                    <>
+                      {`장벽을 넘어 모두를 위한 포용과 평등의 미래로:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-200 to-cyan-200">
+                        {`12월 3일 세계 장애인의 날, 함께할 때 우리는 더 강합니다! 💜✨`}
+                      </span>
+                    </>
+                  ) : locale === "ar" ? (
+                    <>
+                      {`معاً لتذليل العقبات وبناء مستقبل شامل وعادل للجميع:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-200 to-cyan-200">
+                        {`3 ديسمبر: اليوم العالمي للأشخاص ذوي الإعاقة — معاً أقوى بلا حدود! 💜✨`}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      {`Breaking Barriers, Building an Accessible & Equal Future:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-200 to-cyan-200">
+                        {`December 3: International Day of Persons with Disabilities — Stronger Together! 💜✨`}
+                      </span>
+                    </>
+                  )}
+                </h2>
+
+                <p className="text-sm sm:text-base text-zinc-200 leading-relaxed mb-4 max-w-[595px]">
+                  {locale === "tr" ? (
+                    "3 Aralık Dünya Engelliler Günü; bir kutlama değil, erişilebilirlik, fırsat eşitliği, saygı ve toplumsal dayanışma bilincini güçlendirme günüdür. Spordan eğitime, teknolojiden günlük yaşama kadar her alanda tüm bireylerin eşit katılımını savunuyor; azimleri ve başarılarıyla dünyaya ilham veren paralimpik sporcularımızın ve tüm özel gereksinimli bireylerin her gün yanında duruyoruz."
+                  ) : locale === "es" ? (
+                    "El 3 de diciembre, Día Internacional de las Personas con Discapacidad, nos recuerda la importancia de la accesibilidad, la igualdad de oportunidades, el respeto y la inclusión plena. Desde el deporte paralímpico hasta la educación y la tecnología, apoyamos un mundo sin barreras donde el talento y la dignidad de cada persona brillen cada día."
+                  ) : locale === "fr" ? (
+                    "Le 3 décembre, Journée internationale des personnes handicapées, est une journée de sensibilisation dédiée à l'accessibilité, à l'égalité des chances et à la solidarité. Du sport paralympique à l'éducation et à la technologie, nous défendons chaque jour un monde inclusif et sans obstacles où chacun peut pleinement s'épanouir."
+                  ) : locale === "de" ? (
+                    "Der 3. Dezember, der Internationale Tag der Menschen mit Behinderung, stärkt weltweit das Bewusstsein für Barrierefreiheit, Chancengleichheit und gelebte Inklusion. Vom paralympischen Sport über Bildung bis hin zur digitalen Welt stehen wir jeden Tag für eine respektvolle und barrierefreie Gesellschaft ein."
+                  ) : locale === "it" ? (
+                    "Il 3 dicembre, Giornata Internazionale delle Persone con Disabilità, rinnova il nostro impegno per l'accessibilità, le pari opportunità, il rispetto e l'inclusione. Dallo sport paralimpico all'istruzione e alla tecnologia, sosteniamo ogni giorno un mondo senza barriere in cui ognuno possa esprimere il proprio potenziale."
+                  ) : locale === "pt" ? (
+                    "O dia 3 de dezembro, Dia Internacional das Pessoas com Deficiência, reforça a consciência sobre acessibilidade, igualdade de oportunidades, respeito e inclusão. Do esporte paralímpico à educação e à tecnologia, apoiamos todos os dias um mundo sem barreiras onde todos possam participar plenamente."
+                  ) : locale === "ko" ? (
+                    "12월 3일 세계 장애인의 날은 접근성과 기회의 평등, 존중과 연대의 가치를 되새기는 날입니다. 패럴림픽 스포츠에서 교육과 디지털 기술에 이르기까지, 누구나 장벽 없이 자신의 역량을 마음껏 펼칠 수 있는 포용적인 세상을 StatMatik이 언제나 응원합니다."
+                  ) : locale === "ar" ? (
+                    "يمثّل الثالث من ديسمبر، اليوم العالمي للأشخاص ذوي الإعاقة، محطة عالمية لتعزيز الوعي بأهمية إتاحة الفرص المتكافئة، والاحترام، والاندماج الكامل في المجتمع. من الرياضة البارالمبية إلى التعليم والتكنولوجيا، نقف كل يوم إلى جانب عالم خالٍ من الحواجز يتيح للجميع المشاركة والإبداع."
+                  ) : (
+                    "December 3, the International Day of Persons with Disabilities, is a global day of awareness dedicated to accessibility, equal opportunity, dignity, and true inclusion. From the inspiring excellence of Paralympic sports to accessible education and technology, StatMatik stands every day for a barrier-free world where everyone belongs and thrives."
+                  )}
+                </p>
+
+                {/* Awareness & Inclusion Quote Block */}
+                <div className="relative border-l-2 border-violet-400/85 pl-4 py-2.5 bg-violet-500/10 rounded-r-xl max-w-[595px] text-left">
+                  <p className="text-xs sm:text-sm font-semibold italic text-violet-200 leading-snug">
+                    {locale === "tr"
+                      ? "\"Engellemezseniz engeller kalkar! Gerçek engel bedenlerde değil, zihinlerdeki ön yargılardadır. Erişilebilir, adil ve kapsayıcı bir dünya hepimizin ortak sorumluluğudur.\""
+                      : locale === "es"
+                      ? "\"¡Si no pones barreras, las barreras desaparecen! El verdadero límite nunca está en el cuerpo, sino en los prejuicios. Un mundo accesible e inclusivo es responsabilidad de todos.\""
+                      : locale === "fr"
+                      ? "\"Si vous ne créez pas d'obstacles, les barrières disparaissent ! Le véritable obstacle réside dans les préjugés. Bâtir un monde accessible et inclusif est notre responsabilité commune.\""
+                      : locale === "de"
+                      ? "\"Wenn man keine Hürden schafft, verschwinden die Barrieren! Die wahren Grenzen liegen in Vorurteilen. Eine zugängliche und inklusive Welt ist unsere gemeinsame Verantwortung.\""
+                      : locale === "it"
+                      ? "\"Se non poni ostacoli, le barriere scompaiono! Il vero limite non è nei corpi, ma nei pregiudizi. Costruire un mondo accessibile e inclusivo è una responsabilità comune.\""
+                      : locale === "pt"
+                      ? "\"Se você não impõe barreiras, os obstáculos desaparecem! O verdadeiro limite está nos preconceitos. Construir um mundo acessível e inclusivo é responsabilidade de todos nós.\""
+                      : locale === "ko"
+                      ? "\"가로막지 않으면 장벽은 사라집니다! 진정한 장벽은 신체가 아니라 마음속의 편견에 있습니다. 모두가 접근할 수 있는 포용적인 세상은 우리 모두의 책임입니다.\""
+                      : locale === "ar"
+                      ? "\"إذا لم تضعوا العوائق، تزول الحواجز! الإعاقة الحقيقية ليست في الأجساد بل في الأحكام المسبقة. بناء عالم ميسّر وشامل هو مسؤوليتنا المشتركة جميعاً.\""
+                      : "\"When we don't create barriers, barriers disappear! The real obstacle never lies in people, but in environments and prejudices. Building an accessible, fair, and inclusive world is our shared responsibility.\""}
+                  </p>
+                  <span className="block text-[10px] font-black tracking-widest text-violet-300 uppercase mt-2">
+                    {"— 3 ARALIK DÜNYA ENGELLİLER GÜNÜ • INTERNATIONAL DAY OF PERSONS WITH DISABILITIES • #PURPLELIGHTUP • STATMATİK"}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* 26 Kasım Şükran Günü (Thanksgiving Day • ABD, Brezilya, Leiden/Hollanda, Karayipler & Dünya) Banner */}
         {(activeBanners.includes("thanksgiving") || activeBanners.includes("sukrangunu") || activeBanners.includes("sukran_gunu") || activeBanners.includes("thanksgiving_day")) && (

@@ -81,6 +81,52 @@ const MULTILINGUAL_NEWS_DATASET: Array<{
     },
   },
   {
+    id: "newsglo-world-disability-day-2026",
+    category: "General",
+    source: "Statmatik News / UN Global Awareness",
+    link: "https://statmatik.com",
+    image: "/world_disability_day_2026.jpg",
+    published_at: new Date().toISOString(),
+    translations: {
+      tr: {
+        title: "3 Aralık Dünya Engelliler Günü: Engellemezseniz Engeller Kalkar! Erişilebilir Bir Dünya İçin Birlikte Güçlüyüz",
+        snippet: "Engellemezseniz engeller kalkar! Birleşmiş Milletler tarafından 1992'den bu yana küresel farkındalık günü olarak kabul edilen 3 Aralık Dünya Engelliler Günü'nde; spordan eğitime, teknolojiden günlük yaşama kadar her alanda erişilebilirlik, fırsat eşitliği ve kapsayıcılık için yan yanayız.",
+      },
+      en: {
+        title: "December 3 International Day of Persons with Disabilities: Don't Obstruct, and Barriers Disappear — Stronger Together!",
+        snippet: "When we don't create barriers, barriers disappear! Observed globally by the United Nations since 1992, the International Day of Persons with Disabilities highlights accessibility, equal opportunity, Paralympic sporting excellence, and inclusive communities where everyone thrives.",
+      },
+      de: {
+        title: "3. Dezember – Internationaler Tag der Menschen mit Behinderung: Ohne Hürden verschwinden die Barrieren!",
+        snippet: "Wenn man keine Hürden schafft, verschwinden die Barrieren! Seit 1992 erinnert der von den Vereinten Nationen ausgerufene Tag weltweit an Barrierefreiheit, Chancengleichheit, paralympischen Sportsgeist und echte gesellschaftliche Teilhabe.",
+      },
+      fr: {
+        title: "3 Décembre – Journée Internationale des Personnes Handicapées : Sans Obstacles, les Barrières Disparaissent !",
+        snippet: "Si vous ne créez pas d'obstacles, les barrières disparaissent ! Proclamée par les Nations Unies en 1992, la Journée internationale des personnes handicapées met à l'honneur l'accessibilité, l'égalité des chances, le sport paralympique et l'inclusion pour tous.",
+      },
+      es: {
+        title: "3 de Diciembre – Día Internacional de las Personas con Discapacidad: ¡Si No Pones Barreras, las Barreras Desaparecen!",
+        snippet: "¡Si no pones barreras, las barreras desaparecen! Impulsado por las Naciones Unidas desde 1992, el Día Internacional de las Personas con Discapacidad promueve la accesibilidad, la igualdad de oportunidades, el deporte paralímpico y una sociedad plenamente inclusiva.",
+      },
+      it: {
+        title: "3 Dicembre – Giornata Internazionale delle Persone con Disabilità: Se Non Poni Ostacoli, le Barriere Scompaiono!",
+        snippet: "Se non poni ostacoli, le barriere scompaiono! Istituita dalle Nazioni Unite nel 1992, la Giornata Internazionale delle Persone con Disabilità promuove accessibilità, pari opportunità, sport paralimpico e piena inclusione sociale.",
+      },
+      pt: {
+        title: "3 de Dezembro – Dia Internacional das Pessoas com Deficiência: Se Não Impuser Barreiras, os Obstáculos Desaparecem!",
+        snippet: "Se você não impõe barreiras, os obstáculos desaparecem! Instituído pela ONU em 1992, o Dia Internacional das Pessoas com Deficiência reforça a luta por acessibilidade, igualdade de oportunidades, esporte paralímpico e inclusão plena em todo o mundo.",
+      },
+      ar: {
+        title: "3 ديسمبر – اليوم العالمي للأشخاص ذوي الإعاقة: إذا لم تضعوا العوائق، تزول الحواجز — معاً أقوى!",
+        snippet: "إذا لم تضعوا العوائق، تزول الحواجز! في اليوم العالمي للأشخاص ذوي الإعاقة الذي أعلنته الأمم المتحدة منذ عام 1992، نجدد التزامنا بإتاحة الفرص المتكافئة، ودعم الرياضة البارالمبية، وبناء مجتمعات شاملة خالية من الحواجز.",
+      },
+      ko: {
+        title: "12월 3일 세계 장애인의 날: 가로막지 않으면 장벽은 사라집니다 — 모두를 위한 포용의 미래!",
+        snippet: "가로막지 않으면 장벽은 사라집니다! 1992년 유엔(UN)이 제정한 세계 장애인의 날을 맞아 패럴림픽 스포츠, 교육, 기술 등 삶의 모든 영역에서 접근성과 기회의 평등, 포용의 가치를 함께 나눕니다.",
+      },
+    },
+  },
+  {
     id: "newsglo-thanksgiving-day-2026",
     category: "General",
     source: "Statmatik News / Global Heritage",
@@ -1027,6 +1073,39 @@ export async function GET(request: Request) {
                     title: cleanText(trans.title),
                     snippet: cleanText(trans.snippet),
                     content: trans.content,
+                  });
+                  if (cleanedDbNews.length > limit) {
+                    cleanedDbNews.pop();
+                  }
+                }
+              }
+            }
+
+            // 3 Aralık Dünya Engelliler Günü / International Day of Persons with Disabilities (2 Aralık 2026 20:00 - 4 Aralık 2026 09:00 TR Saati) özel haberini zaman penceresi içinde en üste sabitle
+            const dec3DisabilityStartMs = new Date("2026-12-02T20:00:00+03:00").getTime();
+            const dec3DisabilityEndMs = new Date("2026-12-04T09:00:00+03:00").getTime();
+            const isDec3DisabilityWindow =
+              now.getTime() >= dec3DisabilityStartMs &&
+              now.getTime() <= dec3DisabilityEndMs;
+
+            if (page === 1 && (category === "all" || category.toLowerCase() === "general") && !search && isDec3DisabilityWindow) {
+              const disabilityBase = MULTILINGUAL_NEWS_DATASET.find((item) => item.id === "newsglo-world-disability-day-2026");
+              if (disabilityBase) {
+                const trans =
+                  disabilityBase.translations[lang] ||
+                  disabilityBase.translations["en"] ||
+                  disabilityBase.translations["tr"];
+                if (trans && !cleanedDbNews.some((n) => n.id === disabilityBase.id || (n.title && (n.title.includes("Engelliler Günü") || n.title.includes("Persons with Disabilities"))))) {
+                  cleanedDbNews.unshift({
+                    id: disabilityBase.id,
+                    source: disabilityBase.source,
+                    category: disabilityBase.category,
+                    link: disabilityBase.link,
+                    image: disabilityBase.image,
+                    published_at: new Date().toISOString(),
+                    featured_order: 1,
+                    title: cleanText(trans.title),
+                    snippet: cleanText(trans.snippet),
                   });
                   if (cleanedDbNews.length > limit) {
                     cleanedDbNews.pop();
