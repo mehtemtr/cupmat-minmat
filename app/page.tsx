@@ -347,12 +347,13 @@ export default function EntryPage() {
         if (!banners.includes("singapore_deepavali")) banners.push("singapore_deepavali");
       }
 
-      // 12 Aralık 2026 Cumartesi: Türkmenistan Uluslararası Tarafsızlık Günü (International Day of Neutrality • Halkara Bitaraplyk Güni • BM / UN)
+      // 12 Aralık 2026 Cumartesi: Türkmenistan Uluslararası Tarafsızlık Günü & Kenya Jamhuri Day (Cumhuriyet Günü)
       // 11 Aralık 2026 20:00:00 (TR Saati / UTC+3) - 12 Aralık 2026 23:59:59 (TR Saati / UTC+3)
       const dec12NeutralityStart = new Date("2026-12-11T20:00:00+03:00").getTime();
       const dec12NeutralityEnd = new Date("2026-12-12T23:59:59+03:00").getTime();
       if (nowTime >= dec12NeutralityStart && nowTime <= dec12NeutralityEnd) {
         if (!banners.includes("turkmenistan_neutrality")) banners.push("turkmenistan_neutrality");
+        if (!banners.includes("kenya_jamhuri")) banners.push("kenya_jamhuri");
       }
 
       // 3 Aralık 2026 Perşembe: Dünya Engelliler Günü (International Day of Persons with Disabilities • BM / UN Global Awareness Day)
@@ -734,6 +735,174 @@ export default function EntryPage() {
                   </p>
                   <span className="block text-[10px] font-black tracking-widest text-amber-300 uppercase mt-2">
                     {"— 12 ARALIK • HALKARA BITARAPLYK GÜNI • INTERNATIONAL DAY OF NEUTRALITY • TURKMENISTAN • STATMATİK"}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 12 Aralık Kenya Jamhuri Day (Cumhuriyet ve Bağımsızlık Günü • Siku ya Jamhuri) Banner */}
+        {(activeBanners.includes("kenya_jamhuri") || activeBanners.includes("jamhuri") || activeBanners.includes("jamhuri_day")) && (
+          <div className="w-full mb-12 relative group rounded-3xl overflow-hidden border border-red-500/45 bg-gradient-to-r from-red-950/65 via-[#070b14]/95 to-emerald-950/60 p-6 sm:p-8 backdrop-blur-md shadow-[0_0_55px_rgba(220,38,38,0.25)] transition duration-500 hover:border-red-400/80">
+            <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-r from-red-500/35 via-amber-400/20 to-emerald-500/35 opacity-25 blur transition duration-500 group-hover:opacity-45" />
+            <div className="relative flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+
+              {/* Celebration Visual */}
+              <div className="w-full md:w-[45%] flex justify-center relative">
+                <div className="relative w-full aspect-square max-w-[420px] rounded-2xl overflow-hidden border border-red-400/45 shadow-[0_0_35px_rgba(220,38,38,0.28)] bg-zinc-900 group-hover:scale-[1.01] transition-transform duration-300">
+                  <img
+                    src="/kenya_jamhuri_day_2026.jpg"
+                    alt="12 Aralık Kenya Jamhuri Günü (Cumhuriyet Günü) • Kenya Jamhuri Day • Siku ya Jamhuri"
+                    className="w-full h-full object-cover select-none pointer-events-none"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#04080e]/35 via-transparent to-transparent pointer-events-none" />
+                </div>
+              </div>
+
+              {/* Multilingual Celebration Message */}
+              <div className="w-full md:w-[55%] text-center md:text-left flex flex-col justify-center">
+                <span className="inline-flex self-center md:self-start items-center gap-1.5 rounded-full border border-red-400/50 bg-red-500/15 px-3.5 py-1 text-xs font-black text-red-200 tracking-wider uppercase mb-3.5 select-none animate-pulse">
+                  {locale === "tr"
+                    ? "🇰🇪✨ 12 ARALIK • KENYA JAMHURİ GÜNÜ (CUMHURİYET GÜNÜ)"
+                    : locale === "es"
+                    ? "🇰🇪✨ 12 DE DICIEMBRE • DÍA DE JAMHURI EN KENIA (DÍA DE LA REPÚBLICA)"
+                    : locale === "fr"
+                    ? "🇰🇪✨ 12 DÉCEMBRE • JOURNÉE DE JAMHURI AU KENYA (FÊTE DE LA RÉPUBLIQUE)"
+                    : locale === "de"
+                    ? "🇰🇪✨ 12. DEZEMBER • JAMHURI DAY IN KENIA (TAG DER REPUBLIK)"
+                    : locale === "it"
+                    ? "🇰🇪✨ 12 DICEMBRE • JAMHURI DAY IN KENYA (FESTA DELLA REPUBBLICA)"
+                    : locale === "pt"
+                    ? "🇰🇪✨ 12 DE DEZEMBRO • DIA DE JAMHURI NO QUÊNIA (DIA DA REPÚBLICA)"
+                    : locale === "ko"
+                    ? "🇰🇪✨ 12월 12일 • 케냐 잠후리 데이 (공화국의 날)"
+                    : locale === "ar"
+                    ? "🇰🇪✨ 12 ديسمبر • يوم جامهوري في كينيا (يوم الجمهورية)"
+                    : "🇰🇪✨ DECEMBER 12 • KENYA JAMHURI DAY (REPUBLIC DAY)"}
+                </span>
+
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white leading-tight mb-3">
+                  {locale === "tr" ? (
+                    <>
+                      {`Özgürlük, Birlik ve Cumhuriyet Gururu:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
+                        {`12 Aralık Kenya Jamhuri Günü (Cumhuriyet Günü) Kutlu Olsun! 🇰🇪🎉`}
+                      </span>
+                    </>
+                  ) : locale === "es" ? (
+                    <>
+                      {`Libertad, Unidad y Orgullo Republicano:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
+                        {`¡Feliz Día de Jamhuri, Kenia! 🇰🇪🎉`}
+                      </span>
+                    </>
+                  ) : locale === "fr" ? (
+                    <>
+                      {`Liberté, Unité et Fierté Républicaine :`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
+                        {`Joyeuse Fête de Jamhuri au Kenya ! 🇰🇪🎉`}
+                      </span>
+                    </>
+                  ) : locale === "de" ? (
+                    <>
+                      {`Freiheit, Einheit und Stolz der Republik:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
+                        {`Frohen Jamhuri Day, Kenia! 🇰🇪🎉`}
+                      </span>
+                    </>
+                  ) : locale === "it" ? (
+                    <>
+                      {`Libertà, Unità e Orgoglio Repubblicano:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
+                        {`Buon Jamhuri Day al Kenya! 🇰🇪🎉`}
+                      </span>
+                    </>
+                  ) : locale === "pt" ? (
+                    <>
+                      {`Liberdade, União e Orgulho Republicano:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
+                        {`Feliz Dia de Jamhuri, Quênia! 🇰🇪🎉`}
+                      </span>
+                    </>
+                  ) : locale === "ko" ? (
+                    <>
+                      {`자유와 단결, 공화국의 자긍심:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
+                        {`12월 12일 케냐 잠후리 데이를 축하합니다! 🇰🇪🎉`}
+                      </span>
+                    </>
+                  ) : locale === "ar" ? (
+                    <>
+                      {`الحرية والوحدة وفخر الجمهورية:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
+                        {`12 ديسمبر: كل عام وكينيا بخير في يوم جامهوري! 🇰🇪🎉`}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      {`Freedom, Unity & Pride of the Republic:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300">
+                        {`Happy Jamhuri Day, Kenya! 🇰🇪🎉`}
+                      </span>
+                    </>
+                  )}
+                </h2>
+
+                <p className="text-sm sm:text-base text-zinc-200 leading-relaxed mb-4 max-w-[595px]">
+                  {locale === "tr" ? (
+                    "Kenya'nın 12 Aralık 1963'te bağımsızlığını kazanması ve 12 Aralık 1964'te Cumhuriyet ilan edişinin yıl dönümü olan Jamhuri Günü'nü en içten dileklerimizle kutluyoruz. Atletizmden futbola dünya sporuna ilham veren dost Kenya halkına barış, birlik ve refah dolu bir gelecek diliyoruz."
+                  ) : locale === "es" ? (
+                    "Celebramos con gran entusiasmo el Día de Jamhuri, conmemorando la independencia de Kenia el 12 de diciembre de 1963 y su proclamación como República el 12 de diciembre de 1964. Deseamos al gran pueblo keniano paz, unidad y prosperidad duradera."
+                  ) : locale === "fr" ? (
+                    "Nous célébrons chaleureusement le Jamhuri Day, marquant l'indépendance du Kenya le 12 décembre 1963 et la proclamation de la République le 12 décembre 1964. Nous souhaitons au peuple kenyan paix, unité et prospérité."
+                  ) : locale === "de" ? (
+                    "Wir gratulieren herzlich zum Jamhuri Day, dem Jahrestag der Unabhängigkeit Kenias am 12. Dezember 1963 und der Ausrufung der Republik am 12. Dezember 1964. Dem kenianischen Volk wünschen wir Frieden, Zusammenhalt und Wohlstand."
+                  ) : locale === "it" ? (
+                    "Celebriamo con gioia il Jamhuri Day, che commemora l'indipendenza del Kenya il 12 dicembre 1963 e la nascita della Repubblica il 12 dicembre 1964. Auguriamo al popolo keniota pace, unità e prosperità."
+                  ) : locale === "pt" ? (
+                    "Celebramos com alegria o Dia de Jamhuri, marcando a independência do Quênia em 12 de dezembro de 1963 e sua proclamação como República em 12 de dezembro de 1964. Desejamos ao povo queniano paz, união e prosperidade."
+                  ) : locale === "ko" ? (
+                    "1963년 12월 12일 독립과 1964년 12월 12일 공화국 수립을 기념하는 케냐 잠후리 데이를 진심으로 축하합니다. 세계 스포츠에 큰 영감을 주는 케냐 국민 여러분께 평화와 화합, 번영이 가득하길 기원합니다."
+                  ) : locale === "ar" ? (
+                    "نهنئ شعب كينيا الصديق بمناسبة يوم جامهوري الذي يخلّد استقلال كينيا في 12 ديسمبر 1963 وإعلان الجمهورية في 12 ديسمبر 1964، متمنين لهم دوام السلام والوحدة والازدهار."
+                  ) : (
+                    "Warmest wishes to Kenya on Jamhuri Day, celebrating both Independence on December 12, 1963 and the birth of the Republic on December 12, 1964. Wishing the inspiring people of Kenya enduring peace, unity, sporting excellence, and prosperity."
+                  )}
+                </p>
+
+                {/* Harambee & Jamhuri Quote Block */}
+                <div className="relative border-l-2 border-red-400/85 pl-4 py-2.5 bg-red-500/10 rounded-r-xl max-w-[595px] text-left">
+                  <p className="text-xs sm:text-sm font-semibold italic text-red-100 leading-snug">
+                    {locale === "tr"
+                      ? "\"Heri ya Siku ya Jamhuri! Harambee — hep birlikte el ele vererek barış, özgürlük ve başarı dolu yarınlara!\""
+                      : locale === "es"
+                      ? "\"¡Heri ya Siku ya Jamhuri! Harambee — unidos avanzando hacia un futuro de libertad, paz y prosperidad.\""
+                      : locale === "fr"
+                      ? "\"Heri ya Siku ya Jamhuri ! Harambee — avancer ensemble vers un avenir de liberté, de paix et de succès.\""
+                      : locale === "de"
+                      ? "\"Heri ya Siku ya Jamhuri! Harambee — gemeinsam Hand in Hand in eine Zukunft voller Freiheit, Frieden und Erfolg.\""
+                      : locale === "it"
+                      ? "\"Heri ya Siku ya Jamhuri! Harambee — uniti insieme verso un futuro di libertà, pace e progresso.\""
+                      : locale === "pt"
+                      ? "\"Heri ya Siku ya Jamhuri! Harambee — juntos rumo a um futuro de liberdade, paz e prosperidade.\""
+                      : locale === "ko"
+                      ? "\"Heri ya Siku ya Jamhuri! 하람베(Harambee) — 모두 함께 힘을 모아 자유와 평화, 번영의 내일로!\""
+                      : locale === "ar"
+                      ? "\"Heri ya Siku ya Jamhuri! هارامبي — معاً يداً بيد نحو مستقبل يسوده السلام والحرية والازدهار.\""
+                      : "\"Heri ya Siku ya Jamhuri! Harambee — pulling together in unity toward a bright future of freedom, peace, and shared triumph.\""}
+                  </p>
+                  <span className="block text-[10px] font-black tracking-widest text-emerald-300 uppercase mt-2">
+                    {"— 12 ARALIK • SIKU YA JAMHURI • KENYA REPUBLIC DAY • HARAMBEE • STATMATİK"}
                   </span>
                 </div>
               </div>
