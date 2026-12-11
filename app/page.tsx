@@ -347,11 +347,19 @@ export default function EntryPage() {
         if (!banners.includes("singapore_deepavali")) banners.push("singapore_deepavali");
       }
 
+      // 12 Aralık 2026 Cumartesi: Türkmenistan Uluslararası Tarafsızlık Günü (International Day of Neutrality • Halkara Bitaraplyk Güni • BM / UN)
+      // 11 Aralık 2026 20:00:00 (TR Saati / UTC+3) - 12 Aralık 2026 23:59:59 (TR Saati / UTC+3)
+      const dec12NeutralityStart = new Date("2026-12-11T20:00:00+03:00").getTime();
+      const dec12NeutralityEnd = new Date("2026-12-12T23:59:59+03:00").getTime();
+      if (nowTime >= dec12NeutralityStart && nowTime <= dec12NeutralityEnd) {
+        if (!banners.includes("turkmenistan_neutrality")) banners.push("turkmenistan_neutrality");
+      }
+
       // 3 Aralık 2026 Perşembe: Dünya Engelliler Günü (International Day of Persons with Disabilities • BM / UN Global Awareness Day)
-      // 2 Aralık 2026 20:00:00 (TR Saati / UTC+3) - 4 Aralık 2026 09:00:00 (TR Saati / UTC+3, global saat dilimlerini kapsayacak şekilde)
+      // 2 Aralık 2026 20:00:00 (TR Saati / UTC+3) - 3 Aralık 2026 23:59:59 (TR Saati / UTC+3)
       const dec3DisabilityStart = new Date("2026-12-02T20:00:00+03:00").getTime();
-      const dec3DisabilityEnd = new Date("2026-12-04T09:00:00+03:00").getTime();
-      if ((nowTime >= dec3DisabilityStart && nowTime <= dec3DisabilityEnd) || (year === 2026 && month === 11 && date === 3)) {
+      const dec3DisabilityEnd = new Date("2026-12-03T23:59:59+03:00").getTime();
+      if (nowTime >= dec3DisabilityStart && nowTime <= dec3DisabilityEnd) {
         if (!banners.includes("world_disability_day")) banners.push("world_disability_day");
       }
 
@@ -564,6 +572,174 @@ export default function EntryPage() {
 
 
         {/* Minlan Countdown Section */}
+
+        {/* 12 Aralık Türkmenistan Uluslararası Tarafsızlık Günü (International Day of Neutrality • Halkara Bitaraplyk Güni) Banner */}
+        {(activeBanners.includes("turkmenistan_neutrality") || activeBanners.includes("neutrality_day") || activeBanners.includes("tarafsizlik") || activeBanners.includes("bitaraplyk") || activeBanners.includes("12aralik")) && (
+          <div className="w-full mb-12 relative group rounded-3xl overflow-hidden border border-emerald-500/50 bg-gradient-to-r from-emerald-950/70 via-[#070b14]/95 to-amber-950/50 p-6 sm:p-8 backdrop-blur-md shadow-[0_0_55px_rgba(16,185,129,0.28)] transition duration-500 hover:border-emerald-400/85">
+            <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-r from-emerald-500/35 via-amber-400/25 to-teal-500/35 opacity-25 blur transition duration-500 group-hover:opacity-45" />
+            <div className="relative flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+
+              {/* Celebration Visual */}
+              <div className="w-full md:w-[45%] flex justify-center relative">
+                <div className="relative w-full aspect-square max-w-[420px] rounded-2xl overflow-hidden border border-emerald-400/50 shadow-[0_0_35px_rgba(16,185,129,0.32)] bg-zinc-900 group-hover:scale-[1.01] transition-transform duration-300">
+                  <img
+                    src="/turkmenistan_neutrality_day_2026.jpg"
+                    alt="12 Aralık Türkmenistan Uluslararası Tarafsızlık Günü • International Day of Neutrality • Halkara Bitaraplyk Güni"
+                    className="w-full h-full object-cover select-none pointer-events-none"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#04080e]/35 via-transparent to-transparent pointer-events-none" />
+                </div>
+              </div>
+
+              {/* Multilingual Celebration Message */}
+              <div className="w-full md:w-[55%] text-center md:text-left flex flex-col justify-center">
+                <span className="inline-flex self-center md:self-start items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-500/15 px-3.5 py-1 text-xs font-black text-emerald-200 tracking-wider uppercase mb-3.5 select-none animate-pulse">
+                  {locale === "tr"
+                    ? "🇹🇲🕊️ 12 ARALIK • TÜRKMENİSTAN & ULUSLARARASI TARAFSIZLIK GÜNÜ"
+                    : locale === "es"
+                    ? "🇹🇲🕊️ 12 DE DICIEMBRE • TURKMENISTÁN Y DÍA INTERNACIONAL DE LA NEUTRALIDAD"
+                    : locale === "fr"
+                    ? "🇹🇲🕊️ 12 DÉCEMBRE • TURKMÉNISTAN & JOURNÉE INTERNATIONALE DE LA NEUTRALITÉ"
+                    : locale === "de"
+                    ? "🇹🇲🕊️ 12. DEZEMBER • TURKMENISTAN & INTERNATIONALER TAG DER NEUTRALITÄT"
+                    : locale === "it"
+                    ? "🇹🇲🕊️ 12 DICEMBRE • TURKMENISTAN & GIORNATA INTERNAZIONALE DELLA NEUTRALITÀ"
+                    : locale === "pt"
+                    ? "🇹🇲🕊️ 12 DE DEZEMBRO • TURCOMENISTÃO & DIA INTERNACIONAL DA NEUTRALIDADE"
+                    : locale === "ko"
+                    ? "🇹🇲🕊️ 12월 12일 • 투르크메니스탄 영세중립 & 국제 중립의 날"
+                    : locale === "ar"
+                    ? "🇹🇲🕊️ 12 ديسمبر • تركمانستان واليوم الدولي للحياد • السلام والدبلوماسية"
+                    : "🇹🇲🕊️ DECEMBER 12 • TURKMENISTAN & INTERNATIONAL DAY OF NEUTRALITY"}
+                </span>
+
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white leading-tight mb-3">
+                  {locale === "tr" ? (
+                    <>
+                      {`Barış, Diplomasi ve Kardeşlik Yolunda:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
+                        {`12 Aralık Türkmenistan & Uluslararası Tarafsızlık Günü Kutlu Olsun! 🇹🇲🕊️`}
+                      </span>
+                    </>
+                  ) : locale === "es" ? (
+                    <>
+                      {`Por la Paz, la Diplomacia y la Hermandad Global:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
+                        {`¡Feliz Día Internacional de la Neutralidad y de Turkmenistán! 🇹🇲🕊️`}
+                      </span>
+                    </>
+                  ) : locale === "fr" ? (
+                    <>
+                      {`Sous le Signe de la Paix, de la Diplomatie et de la Fraternité :`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
+                        {`Joyeuse Journée Internationale de la Neutralité au Turkménistan ! 🇹🇲🕊️`}
+                      </span>
+                    </>
+                  ) : locale === "de" ? (
+                    <>
+                      {`Im Zeichen von Frieden, Diplomatie und Völkerverständigung:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
+                        {`Frohen Internationalen Tag der Neutralität & Grüße an Turkmenistan! 🇹🇲🕊️`}
+                      </span>
+                    </>
+                  ) : locale === "it" ? (
+                    <>
+                      {`Nel Segno della Pace, della Diplomazia e della Fratellanza:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
+                        {`Buona Giornata Internazionale della Neutralità al Turkmenistan! 🇹🇲🕊️`}
+                      </span>
+                    </>
+                  ) : locale === "pt" ? (
+                    <>
+                      {`Pela Paz, Diplomacia e Fraternidade entre os Povos:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
+                        {`Feliz Dia Internacional da Neutralidade ao Turcomenistão! 🇹🇲🕊️`}
+                      </span>
+                    </>
+                  ) : locale === "ko" ? (
+                    <>
+                      {`평화와 외교, 인류 화합의 길 위에서:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
+                        {`12월 12일 투르크메니스탄 & 국제 중립의 날을 축하합니다! 🇹🇲🕊️`}
+                      </span>
+                    </>
+                  ) : locale === "ar" ? (
+                    <>
+                      {`على درب السلام والدبلوماسية والأخوّة بين الشعوب:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
+                        {`12 ديسمبر: كل عام وتركمانستان والعالم بخير في اليوم الدولي للحياد! 🇹🇲🕊️`}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      {`Celebrating Peace, Diplomacy & Global Harmony:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
+                        {`Happy International Day of Neutrality, Brotherly Turkmenistan! 🇹🇲🕊️`}
+                      </span>
+                    </>
+                  )}
+                </h2>
+
+                <p className="text-sm sm:text-base text-zinc-200 leading-relaxed mb-4 max-w-[595px]">
+                  {locale === "tr" ? (
+                    "12 Aralık 1995'te Birleşmiş Milletler Genel Kurulu tarafından oybirliğiyle tescillenen kardeş Türkmenistan'ın Daimî Tarafsızlık Statüsünün 31. yıl dönümünü ve BM Uluslararası Tarafsızlık Günü'nü en içten dileklerimizle kutluyoruz. Barış, yapıcı diyalog, dostluk ve sporun birleştirici ruhuyla Türkmenistan halkına ve tüm dünyaya huzur ve refah diliyoruz."
+                  ) : locale === "es" ? (
+                    "Celebramos con gran afecto el 31.º aniversario de la Neutralidad Permanente de Turkmenistán, reconocida por unanimidad por la Asamblea General de la ONU el 12 de diciembre de 1995, junto con el Día Internacional de la Neutralidad. Deseamos al pueblo hermano de Turkmenistán y al mundo paz duradera, diálogo y prosperidad."
+                  ) : locale === "fr" ? (
+                    "Nous célébrons chaleureusement le 31e anniversaire de la Neutralité permanente du Turkménistan, reconnue à l'unanimité par l'Assemblée générale des Nations Unies le 12 décembre 1995, ainsi que la Journée internationale de la neutralité. Nous souhaitons au peuple frère turkmène et au monde entier paix, harmonie et prospérité."
+                  ) : locale === "de" ? (
+                    "Wir gratulieren herzlich zum 31. Jahrestag der ständigen Neutralität Turkmenistans, die am 12. Dezember 1995 einstimmig von der UN-Generalversammlung anerkannt wurde, sowie zum Internationalen Tag der Neutralität. Dem befreundeten turkmenischen Volk und der Welt wünschen wir dauerhaften Frieden, Dialog und Wohlstand."
+                  ) : locale === "it" ? (
+                    "Celebriamo con sincero affetto il 31° anniversario della Neutralità Permanente del Turkmenistan, riconosciuta all'unanimità dall'Assemblea Generale dell'ONU il 12 dicembre 1995, e la Giornata Internazionale della Neutralità. Auguriamo al fraterno popolo turkmeno e al mondo pace duratura, dialogo e prosperità."
+                  ) : locale === "pt" ? (
+                    "Celebramos com carinho o 31.º aniversário da Neutralidade Permanente do Turcomenistão, reconhecida por unanimidade pela Assembleia Geral da ONU em 12 de dezembro de 1995, e o Dia Internacional da Neutralidade. Desejamos ao povo irmão do Turcomenistão e a todo o mundo paz, diálogo e prosperidade."
+                  ) : locale === "ko" ? (
+                    "1995년 12월 12일 유엔(UN) 총회의 만장일치 결의로 공식 인정된 투르크메니스탄 영세중립 지위 31주년과 국제 중립의 날을 진심으로 축하합니다. 평화와 우호, 외교적 대화, 그리고 스포츠가 전하는 화합의 정신 속에서 투르크메니스탄 국민과 전 세계에 평안과 번영이 함께하길 기원합니다."
+                  ) : locale === "ar" ? (
+                    "نهنئ الشعب التركماني الشقيق والعالم أجمع بالذكرى الحادية والثلاثين لإقرار الحياد الدائم لتركمانستان بإجماع الجمعية العامة للأمم المتحدة في 12 ديسمبر 1995، وبمناسبة اليوم الدولي للحياد، متمنين دوام السلام والوئام والازدهار."
+                  ) : (
+                    "Warmest congratulations on the 31st anniversary of brotherly Turkmenistan's Permanent Neutrality — unanimously recognized by the UN General Assembly on December 12, 1995 — and the UN International Day of Neutrality. Wishing the people of Turkmenistan and nations worldwide enduring peace, constructive diplomacy, unity, and prosperity."
+                  )}
+                </p>
+
+                {/* Neutrality & Peace Quote Block */}
+                <div className="relative border-l-2 border-emerald-400/85 pl-4 py-2.5 bg-emerald-500/10 rounded-r-xl max-w-[595px] text-left">
+                  <p className="text-xs sm:text-sm font-semibold italic text-emerald-200 leading-snug">
+                    {locale === "tr"
+                      ? "\"Halkara Bitaraplyk güni gutly bolsun! Barışın, diyaloğun ve zeytin dallarının simgelediği daimî tarafsızlık ruhu tüm insanlığa ilham olmaya devam etsin.\""
+                      : locale === "es"
+                      ? "\"¡Halkara Bitaraplyk güni gutly bolsun! Que el espíritu de neutralidad permanente, simbolizado por la paz y las ramas de olivo, siga inspirando diálogo y armonía en todo el mundo.\""
+                      : locale === "fr"
+                      ? "\"Halkara Bitaraplyk güni gutly bolsun ! Que l'esprit de neutralité permanente, symbole de paix et de dialogue, continue d'inspirer l'harmonie entre les nations.\""
+                      : locale === "de"
+                      ? "\"Halkara Bitaraplyk güni gutly bolsun! Möge der Geist der ständigen Neutralität als Zeichen für Frieden, Dialog und Völkerfreundschaft weltweit weiterstrahlen.\""
+                      : locale === "it"
+                      ? "\"Halkara Bitaraplyk güni gutly bolsun! Che lo spirito della neutralità permanente, simbolo di pace e dialogo, continui a ispirare armonia tra le nazioni.\""
+                      : locale === "pt"
+                      ? "\"Halkara Bitaraplyk güni gutly bolsun! Que o espírito da neutralidade permanente, símbolo de paz e diálogo, continue inspirando harmonia entre as nações.\""
+                      : locale === "ko"
+                      ? "\"Halkara Bitaraplyk güni gutly bolsun! 평화와 올리브 가지로 상징되는 영세중립의 정신이 전 세계에 대화와 화합의 영감을 전하길 바랍니다.\""
+                      : locale === "ar"
+                      ? "\"Halkara Bitaraplyk güni gutly bolsun! لتبقَ روح الحياد الدائم رمزاً للسلام والحوار والتفاهم، ومصدر إلهام للأمم والشعوب كافة.\""
+                      : "\"Halkara Bitaraplyk güni gutly bolsun! May the spirit of permanent neutrality, symbolized by peace and olive branches, continue to inspire dialogue, trust, and friendship across the world.\""}
+                  </p>
+                  <span className="block text-[10px] font-black tracking-widest text-amber-300 uppercase mt-2">
+                    {"— 12 ARALIK • HALKARA BITARAPLYK GÜNI • INTERNATIONAL DAY OF NEUTRALITY • TURKMENISTAN • STATMATİK"}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* 3 Aralık Dünya Engelliler Günü (International Day of Persons with Disabilities • BM / UN Farkındalık Günü) Banner */}
         {(activeBanners.includes("world_disability_day") || activeBanners.includes("engelliler_gunu") || activeBanners.includes("engelliler") || activeBanners.includes("3aralik") || activeBanners.includes("disability_day")) && (

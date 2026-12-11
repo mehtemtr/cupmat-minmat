@@ -81,6 +81,52 @@ const MULTILINGUAL_NEWS_DATASET: Array<{
     },
   },
   {
+    id: "newsglo-turkmenistan-neutrality-day-2026",
+    category: "General",
+    source: "Statmatik News / UN International Day",
+    link: "https://statmatik.com",
+    image: "/turkmenistan_neutrality_day_2026.jpg",
+    published_at: new Date().toISOString(),
+    translations: {
+      tr: {
+        title: "12 Aralık Uluslararası Tarafsızlık Günü & Türkmenistan Daimî Tarafsızlığının 31. Yılı Kutlu Olsun!",
+        snippet: "12 Aralık 1995'te Birleşmiş Milletler Genel Kurulu tarafından oybirliğiyle tescillenen kardeş Türkmenistan'ın Daimî Tarafsızlık Statüsünün 31. yıl dönümünü ve BM Uluslararası Tarafsızlık Günü'nü (Halkara Bitaraplyk Güni) barış, diplomasi ve kardeşlik dileklerimizle kutluyoruz!",
+      },
+      en: {
+        title: "December 12 International Day of Neutrality: Celebrating the 31st Anniversary of Turkmenistan's Permanent Neutrality!",
+        snippet: "Unanimously recognized by the UN General Assembly on December 12, 1995, Turkmenistan's Permanent Neutrality marks its 31st anniversary alongside the UN International Day of Neutrality (Halkara Bitaraplyk Güni), celebrating peace, diplomacy, and global brotherhood.",
+      },
+      de: {
+        title: "12. Dezember – Internationaler Tag der Neutralität: 31 Jahre ständige Neutralität Turkmenistans!",
+        snippet: "Am 12. Dezember 1995 erkannte die UN-Generalversammlung einstimmig die ständige Neutralität Turkmenistans an. Zum 31. Jahrestag und zum Internationalen Tag der Neutralität (Halkara Bitaraplyk Güni) gratulieren wir herzlich im Zeichen von Frieden und Dialog.",
+      },
+      fr: {
+        title: "12 Décembre – Journée Internationale de la Neutralité : 31e Anniversaire de la Neutralité Permanente du Turkménistan !",
+        snippet: "Reconnue à l'unanimité par l'Assemblée générale de l'ONU le 12 décembre 1995, la neutralité permanente du Turkménistan fête son 31e anniversaire avec la Journée internationale de la neutralité (Halkara Bitaraplyk Güni), symbole de paix et de dialogue.",
+      },
+      es: {
+        title: "12 de Diciembre – Día Internacional de la Neutralidad: ¡31.º Aniversario de la Neutralidad Permanente de Turkmenistán!",
+        snippet: "Reconocida por unanimidad por la Asamblea General de la ONU el 12 de diciembre de 1995, la Neutralidad Permanente de Turkmenistán celebra su 31.º aniversario junto al Día Internacional de la Neutralidad (Halkara Bitaraplyk Güni), en honor a la paz y la diplomacia.",
+      },
+      it: {
+        title: "12 Dicembre – Giornata Internazionale della Neutralità: 31° Anniversario della Neutralità Permanente del Turkmenistan!",
+        snippet: "Riconosciuta all'unanimità dall'Assemblea Generale dell'ONU il 12 dicembre 1995, la Neutralità Permanente del Turkmenistan celebra il 31° anniversario insieme alla Giornata Internazionale della Neutralità (Halkara Bitaraplyk Güni), nel segno della pace e del dialogo.",
+      },
+      pt: {
+        title: "12 de Dezembro – Dia Internacional da Neutralidade: 31.º Aniversário da Neutralidade Permanente do Turcomenistão!",
+        snippet: "Reconhecida por unanimidade pela Assembleia Geral da ONU em 12 de dezembro de 1995, a Neutralidade Permanente do Turcomenistão celebra seu 31.º aniversário junto ao Dia Internacional da Neutralidade (Halkara Bitaraplyk Güni), promovendo paz e diplomacia.",
+      },
+      ar: {
+        title: "12 ديسمبر – اليوم الدولي للحياد: احتفاء بالذكرى الـ31 للحياد الدائم لتركمانستان!",
+        snippet: "في الذكرى الحادية والثلاثين لإقرار الجمعية العامة للأمم المتحدة الحياد الدائم لتركمانستان بإجماع في 12 ديسمبر 1995، نحتفي باليوم الدولي للحياد (Halkara Bitaraplyk Güni) تأكيداً لقيم السلام والدبلوماسية والأخوّة بين الشعوب.",
+      },
+      ko: {
+        title: "12월 12일 국제 중립의 날: 투르크메니스탄 영세중립 31주년을 축하합니다!",
+        snippet: "1995년 12월 12일 유엔(UN) 총회의 만장일치로 인정된 투르크메니스탄 영세중립 31주년과 국제 중립의 날(Halkara Bitaraplyk Güni)을 맞아 평화, 외교적 대화, 그리고 글로벌 화합의 가치를 함께 축하합니다.",
+      },
+    },
+  },
+  {
     id: "newsglo-world-disability-day-2026",
     category: "General",
     source: "Statmatik News / UN Global Awareness",
@@ -1081,9 +1127,42 @@ export async function GET(request: Request) {
               }
             }
 
-            // 3 Aralık Dünya Engelliler Günü / International Day of Persons with Disabilities (2 Aralık 2026 20:00 - 4 Aralık 2026 09:00 TR Saati) özel haberini zaman penceresi içinde en üste sabitle
+            // 12 Aralık Türkmenistan Uluslararası Tarafsızlık Günü / International Day of Neutrality (11 Aralık 2026 20:00 - 12 Aralık 2026 23:59:59 TR Saati) özel haberini zaman penceresi içinde en üste sabitle
+            const dec12NeutralityStartMs = new Date("2026-12-11T20:00:00+03:00").getTime();
+            const dec12NeutralityEndMs = new Date("2026-12-12T23:59:59+03:00").getTime();
+            const isDec12NeutralityWindow =
+              now.getTime() >= dec12NeutralityStartMs &&
+              now.getTime() <= dec12NeutralityEndMs;
+
+            if (page === 1 && (category === "all" || category.toLowerCase() === "general") && !search && isDec12NeutralityWindow) {
+              const neutralityBase = MULTILINGUAL_NEWS_DATASET.find((item) => item.id === "newsglo-turkmenistan-neutrality-day-2026");
+              if (neutralityBase) {
+                const trans =
+                  neutralityBase.translations[lang] ||
+                  neutralityBase.translations["en"] ||
+                  neutralityBase.translations["tr"];
+                if (trans && !cleanedDbNews.some((n) => n.id === neutralityBase.id || (n.title && (n.title.includes("Tarafsızlık Günü") || n.title.includes("Day of Neutrality"))))) {
+                  cleanedDbNews.unshift({
+                    id: neutralityBase.id,
+                    source: neutralityBase.source,
+                    category: neutralityBase.category,
+                    link: neutralityBase.link,
+                    image: neutralityBase.image,
+                    published_at: new Date().toISOString(),
+                    featured_order: 1,
+                    title: cleanText(trans.title),
+                    snippet: cleanText(trans.snippet),
+                  });
+                  if (cleanedDbNews.length > limit) {
+                    cleanedDbNews.pop();
+                  }
+                }
+              }
+            }
+
+            // 3 Aralık Dünya Engelliler Günü / International Day of Persons with Disabilities (2 Aralık 2026 20:00 - 3 Aralık 2026 23:59:59 TR Saati) özel haberini zaman penceresi içinde en üste sabitle
             const dec3DisabilityStartMs = new Date("2026-12-02T20:00:00+03:00").getTime();
-            const dec3DisabilityEndMs = new Date("2026-12-04T09:00:00+03:00").getTime();
+            const dec3DisabilityEndMs = new Date("2026-12-03T23:59:59+03:00").getTime();
             const isDec3DisabilityWindow =
               now.getTime() >= dec3DisabilityStartMs &&
               now.getTime() <= dec3DisabilityEndMs;
