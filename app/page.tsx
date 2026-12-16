@@ -347,6 +347,14 @@ export default function EntryPage() {
         if (!banners.includes("singapore_deepavali")) banners.push("singapore_deepavali");
       }
 
+      // 17 Aralık 2026 Perşembe: Tunus Devrim ve Gençlik Günü (Tunisia Revolution and Youth Day • عيد الثورة والشباب • Fête de la Révolution et de la Jeunesse)
+      // 16 Aralık 2026 20:00:00 (TR Saati / UTC+3) - 17 Aralık 2026 23:59:59 (TR Saati / UTC+3)
+      const dec17TunisiaStart = new Date("2026-12-16T20:00:00+03:00").getTime();
+      const dec17TunisiaEnd = new Date("2026-12-17T23:59:59+03:00").getTime();
+      if (nowTime >= dec17TunisiaStart && nowTime <= dec17TunisiaEnd) {
+        if (!banners.includes("tunisia_revolution")) banners.push("tunisia_revolution");
+      }
+
       // 12 Aralık 2026 Cumartesi: Türkmenistan Uluslararası Tarafsızlık Günü & Kenya Jamhuri Day (Cumhuriyet Günü)
       // 11 Aralık 2026 20:00:00 (TR Saati / UTC+3) - 12 Aralık 2026 23:59:59 (TR Saati / UTC+3)
       const dec12NeutralityStart = new Date("2026-12-11T20:00:00+03:00").getTime();
@@ -573,6 +581,174 @@ export default function EntryPage() {
 
 
         {/* Minlan Countdown Section */}
+
+        {/* 17 Aralık Tunus Devrim ve Gençlik Günü (Tunisia Revolution and Youth Day • عيد الثورة والشباب) Banner */}
+        {(activeBanners.includes("tunisia_revolution") || activeBanners.includes("tunisia_youth") || activeBanners.includes("17aralik") || activeBanners.includes("tunus_devrim")) && (
+          <div className="w-full mb-12 relative group rounded-3xl overflow-hidden border border-rose-500/50 bg-gradient-to-r from-red-950/70 via-[#070b14]/95 to-amber-950/45 p-6 sm:p-8 backdrop-blur-md shadow-[0_0_55px_rgba(225,29,72,0.28)] transition duration-500 hover:border-rose-400/85">
+            <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-r from-red-500/35 via-rose-400/25 to-amber-400/30 opacity-25 blur transition duration-500 group-hover:opacity-45" />
+            <div className="relative flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+
+              {/* Celebration Visual */}
+              <div className="w-full md:w-[45%] flex justify-center relative">
+                <div className="relative w-full aspect-square max-w-[420px] rounded-2xl overflow-hidden border border-rose-400/50 shadow-[0_0_35px_rgba(225,29,72,0.32)] bg-zinc-900 group-hover:scale-[1.01] transition-transform duration-300">
+                  <img
+                    src="/tunisia_revolution_day_2026.jpg"
+                    alt="17 Aralık Tunus Devrim ve Gençlik Günü • Tunisia Revolution and Youth Day • عيد الثورة والشباب"
+                    className="w-full h-full object-cover select-none pointer-events-none"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#04080e]/35 via-transparent to-transparent pointer-events-none" />
+                </div>
+              </div>
+
+              {/* Multilingual Celebration Message */}
+              <div className="w-full md:w-[55%] text-center md:text-left flex flex-col justify-center">
+                <span className="inline-flex self-center md:self-start items-center gap-1.5 rounded-full border border-rose-400/50 bg-rose-500/15 px-3.5 py-1 text-xs font-black text-rose-200 tracking-wider uppercase mb-3.5 select-none animate-pulse">
+                  {locale === "tr"
+                    ? "🇹🇳✨ 17 ARALIK • TUNUS DEVRİM VE GENÇLİK GÜNÜ"
+                    : locale === "es"
+                    ? "🇹🇳✨ 17 DE DICIEMBRE • DÍA DE LA REVOLUCIÓN Y LA JUVENTUD EN TÚNEZ"
+                    : locale === "fr"
+                    ? "🇹🇳✨ 17 DÉCEMBRE • FÊTE DE LA RÉVOLUTION ET DE LA JEUNESSE EN TUNISIE"
+                    : locale === "de"
+                    ? "🇹🇳✨ 17. DEZEMBER • TAG DER REVOLUTION UND JUGEND IN TUNESIEN"
+                    : locale === "it"
+                    ? "🇹🇳✨ 17 DICEMBRE • GIORNATA DELLA RIVOLUZIONE E DELLA GIOVENTÙ IN TUNISIA"
+                    : locale === "pt"
+                    ? "🇹🇳✨ 17 DE DEZEMBRO • DIA DA REVOLUÇÃO E DA JUVENTUDE NA TUNÍSIA"
+                    : locale === "ko"
+                    ? "🇹🇳✨ 12월 17일 • 튀니지 혁명과 청년의 날"
+                    : locale === "ar"
+                    ? "🇹🇳✨ 17 ديسمبر • عيد الثورة والشباب في تونس"
+                    : "🇹🇳✨ DECEMBER 17 • TUNISIA REVOLUTION AND YOUTH DAY"}
+                </span>
+
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white leading-tight mb-3">
+                  {locale === "tr" ? (
+                    <>
+                      {`Özgürlük, Onur ve Gençliğin Dinamizmiyle:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-red-200 to-amber-300">
+                        {`17 Aralık Tunus Devrim ve Gençlik Günü Kutlu Olsun! 🇹🇳🎉`}
+                      </span>
+                    </>
+                  ) : locale === "es" ? (
+                    <>
+                      {`Con Espíritu de Libertad, Dignidad y Juventud:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-red-200 to-amber-300">
+                        {`¡Feliz Día de la Revolución y la Juventud, Túnez! 🇹🇳🎉`}
+                      </span>
+                    </>
+                  ) : locale === "fr" ? (
+                    <>
+                      {`Dans l'Esprit de Liberté, de Dignité et de Jeunesse :`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-red-200 to-amber-300">
+                        {`Joyeuse Fête de la Révolution et de la Jeunesse, Tunisie ! 🇹🇳🎉`}
+                      </span>
+                    </>
+                  ) : locale === "de" ? (
+                    <>
+                      {`Im Zeichen von Freiheit, Würde und Jugend:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-red-200 to-amber-300">
+                        {`Frohen Tag der Revolution und Jugend, Tunesien! 🇹🇳🎉`}
+                      </span>
+                    </>
+                  ) : locale === "it" ? (
+                    <>
+                      {`Nel Segno della Libertà, della Dignità e dei Giovani:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-red-200 to-amber-300">
+                        {`Buona Giornata della Rivoluzione e della Gioventù, Tunisia! 🇹🇳🎉`}
+                      </span>
+                    </>
+                  ) : locale === "pt" ? (
+                    <>
+                      {`Com Espírito de Liberdade, Dignidade e Juventude:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-red-200 to-amber-300">
+                        {`Feliz Dia da Revolução e da Juventude, Tunísia! 🇹🇳🎉`}
+                      </span>
+                    </>
+                  ) : locale === "ko" ? (
+                    <>
+                      {`자유와 존엄, 청년의 열정으로 빛나는 내일:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-red-200 to-amber-300">
+                        {`12월 17일 튀니지 혁명과 청년의 날을 축하합니다! 🇹🇳🎉`}
+                      </span>
+                    </>
+                  ) : locale === "ar" ? (
+                    <>
+                      {`بروح الحرية والكرامة وطموح الشباب:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-red-200 to-amber-300">
+                        {`17 ديسمبر: كل عام وتونس وشبابها بخير في عيد الثورة والشباب! 🇹🇳🎉`}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      {`Honoring Freedom, Dignity & the Energy of Youth:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-red-200 to-amber-300">
+                        {`Happy Revolution and Youth Day, Tunisia! 🇹🇳🎉`}
+                      </span>
+                    </>
+                  )}
+                </h2>
+
+                <p className="text-sm sm:text-base text-zinc-200 leading-relaxed mb-4 max-w-[595px]">
+                  {locale === "tr" ? (
+                    "Dost ve kardeş Tunus halkının 17 Aralık Devrim ve Gençlik Günü'nü en içten dileklerimizle kutluyoruz. Spor, bilim, kültür ve gençliğin enerjisiyle geleceğe yürüyen Tunus'a barış, birlik, umut ve refah dolu yarınlar diliyoruz."
+                  ) : locale === "es" ? (
+                    "Enviamos nuestras más cálidas felicitaciones al pueblo tunecino en el Día de la Revolución y la Juventud (17 de diciembre). Deseamos a Túnez y a su vibrante juventud un futuro lleno de paz, unidad, esperanza y éxito."
+                  ) : locale === "fr" ? (
+                    "Nous adressons nos vœux les plus chaleureux au peuple tunisien à l'occasion de la Fête de la Révolution et de la Jeunesse du 17 décembre. Nous souhaitons à la Tunisie et à sa jeunesse dynamique paix, unité, espoir et prospérité."
+                  ) : locale === "de" ? (
+                    "Wir gratulieren dem tunesischen Volk herzlich zum Tag der Revolution und Jugend am 17. Dezember. Tunesien und seiner engagierten Jugend wünschen wir Frieden, Zusammenhalt, Hoffnung und eine erfolgreiche Zukunft."
+                  ) : locale === "it" ? (
+                    "Rivolgiamo i nostri più sentiti auguri al popolo tunisino per la Giornata della Rivoluzione e della Gioventù del 17 dicembre. Auguriamo alla Tunisia e ai suoi giovani un futuro ricco di pace, unità, speranza e prosperità."
+                  ) : locale === "pt" ? (
+                    "Enviamos nossos mais sinceros parabéns ao povo tunisiano pelo Dia da Revolução e da Juventude em 17 de dezembro. Desejamos à Tunísia e à sua juventude um futuro de paz, união, esperança e prosperidade."
+                  ) : locale === "ko" ? (
+                    "12월 17일 튀니지 혁명과 청년의 날을 진심으로 축하합니다. 스포츠와 문화, 청년의 패기로 미래를 향해 나아가는 튀니지 국민 여러분께 평화와 희망, 번영이 가득하길 기원합니다."
+                  ) : locale === "ar" ? (
+                    "نتقدم بأصدق التهاني للشعب التونسي الشقيق بمناسبة عيد الثورة والشباب في 17 ديسمبر، متمنين لتونس وشبابها المبدع في الرياضة والعلم والثقافة مستقبلاً زاهراً بالسلام والأمل والازدهار."
+                  ) : (
+                    "Warmest wishes to the people of Tunisia on December 17 Revolution and Youth Day! Wishing Tunisia and its inspiring youth — shining across sports, culture, and innovation — a future filled with peace, unity, hope, and prosperity."
+                  )}
+                </p>
+
+                {/* Tunisian Poetic Quote Block (Aboul-Qacem Echebbi) */}
+                <div className="relative border-l-2 border-rose-400/85 pl-4 py-2.5 bg-rose-500/10 rounded-r-xl max-w-[595px] text-left">
+                  <p className="text-xs sm:text-sm font-semibold italic text-rose-100 leading-snug">
+                    {locale === "tr"
+                      ? "\"Halk bir gün yaşamayı ve özgürlüğü isterse, kader ona mutlaka karşılık verir. — عيد الثورة والشباب مبارك لتونس!\""
+                      : locale === "es"
+                      ? "\"Si el pueblo un día anhela la vida, el destino habrá de responder. — ¡Feliz 17 de diciembre a Túnez!\""
+                      : locale === "fr"
+                      ? "\"Si le peuple un jour aspire à vivre, le destin se doit de répondre. — Bonne fête du 17 décembre à la Tunisie !\""
+                      : locale === "de"
+                      ? "\"Wenn das Volk eines Tages das Leben will, muss das Schicksal antworten. — Herzlichen Glückwunsch zum 17. Dezember, Tunesien!\""
+                      : locale === "it"
+                      ? "\"Se il popolo un giorno desidera la vita, il destino dovrà rispondere. — Buon 17 dicembre alla Tunisia!\""
+                      : locale === "pt"
+                      ? "\"Se o povo um dia desejar a vida, o destino certamente responderá. — Feliz 17 de dezembro à Tunísia!\""
+                      : locale === "ko"
+                      ? "\"국민이 어느 날 삶을 갈망한다면, 운명은 반드시 응답하리라. — 튀니지 12월 17일 혁명과 청년의 날을 축하합니다!\""
+                      : locale === "ar"
+                      ? "\"إذا الشعب يوماً أراد الحياة، فلا بد أن يستجيب القدر. — عيد ثورة وشباب سعيد لتونس الخضراء!\""
+                      : "\"If the people one day will to live, then destiny must surely respond. — Wishing Tunisia a joyful Revolution and Youth Day!\""}
+                  </p>
+                  <span className="block text-[10px] font-black tracking-widest text-amber-300 uppercase mt-2">
+                    {"— ABOUL-QACEM ECHEBBI • 17 ARALIK • عيد الثورة والشباب • TUNISIA • STATMATİK"}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* 12 Aralık Türkmenistan Uluslararası Tarafsızlık Günü (International Day of Neutrality • Halkara Bitaraplyk Güni) Banner */}
         {(activeBanners.includes("turkmenistan_neutrality") || activeBanners.includes("neutrality_day") || activeBanners.includes("tarafsizlik") || activeBanners.includes("bitaraplyk") || activeBanners.includes("12aralik")) && (
