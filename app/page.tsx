@@ -347,6 +347,14 @@ export default function EntryPage() {
         if (!banners.includes("singapore_deepavali")) banners.push("singapore_deepavali");
       }
 
+      // 24-25 Aralık 2026: Noel Arifesi & Noel Kutlaması (Christmas Eve & Christmas • Evrensel Barış, Umut ve Birlik Mesajı)
+      // 23 Aralık 2026 18:00:00 (TR Saati / UTC+3) - 26 Aralık 2026 09:00:00 (TR Saati / UTC+3 — 26 Aralık sabahına kadar, dünya saat dilimlerini kapsayacak şekilde)
+      const christmas2026Start = new Date("2026-12-23T18:00:00+03:00").getTime();
+      const christmas2026End = new Date("2026-12-26T09:00:00+03:00").getTime();
+      if (nowTime >= christmas2026Start && nowTime < christmas2026End) {
+        if (!banners.includes("christmas_2026")) banners.push("christmas_2026");
+      }
+
       // 17 Aralık 2026 Perşembe: Tunus Devrim ve Gençlik Günü (Tunisia Revolution and Youth Day • عيد الثورة والشباب • Fête de la Révolution et de la Jeunesse)
       // 16 Aralık 2026 20:00:00 (TR Saati / UTC+3) - 17 Aralık 2026 23:59:59 (TR Saati / UTC+3)
       const dec17TunisiaStart = new Date("2026-12-16T20:00:00+03:00").getTime();
@@ -581,6 +589,174 @@ export default function EntryPage() {
 
 
         {/* Minlan Countdown Section */}
+
+        {/* 24-25 Aralık Noel Arifesi & Noel Kutlaması (Christmas Eve & Christmas • Evrensel Barış, Umut ve Birlik) Banner */}
+        {(activeBanners.includes("christmas_2026") || activeBanners.includes("christmas") || activeBanners.includes("noel") || activeBanners.includes("25aralik")) && (
+          <div className="w-full mb-12 relative group rounded-3xl overflow-hidden border border-emerald-500/45 bg-gradient-to-r from-emerald-950/75 via-[#070b14]/95 to-red-950/60 p-6 sm:p-8 backdrop-blur-md shadow-[0_0_55px_rgba(16,185,129,0.22),0_0_45px_rgba(245,158,11,0.18)] transition duration-500 hover:border-amber-400/80">
+            <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-r from-emerald-500/30 via-amber-400/25 to-rose-500/30 opacity-25 blur transition duration-500 group-hover:opacity-45" />
+            <div className="relative flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+
+              {/* Celebration Visual */}
+              <div className="w-full md:w-[45%] flex justify-center relative">
+                <div className="relative w-full aspect-square max-w-[420px] rounded-2xl overflow-hidden border border-amber-400/50 shadow-[0_0_35px_rgba(245,158,11,0.28)] bg-zinc-900 group-hover:scale-[1.01] transition-transform duration-300">
+                  <img
+                    src="/christmas_2026.jpg"
+                    alt="Merry Christmas • Peace, Hope & Unity • Noel Kutlaması 2026"
+                    className="w-full h-full object-cover select-none pointer-events-none"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#04080e]/30 via-transparent to-transparent pointer-events-none" />
+                </div>
+              </div>
+
+              {/* Universal Multilingual Celebration Message */}
+              <div className="w-full md:w-[55%] text-center md:text-left flex flex-col justify-center">
+                <span className="inline-flex self-center md:self-start items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-500/15 px-3.5 py-1 text-xs font-black text-amber-200 tracking-wider uppercase mb-3.5 select-none animate-pulse">
+                  {locale === "tr"
+                    ? "🎄✨ 24–25 ARALIK • NOEL ARİFESİ & NOEL KUTLAMASI"
+                    : locale === "es"
+                    ? "🎄✨ 24–25 DE DICIEMBRE • NOCHEBUENA Y NAVIDAD"
+                    : locale === "fr"
+                    ? "🎄✨ 24–25 DÉCEMBRE • RÉVEILLON ET NOËL"
+                    : locale === "de"
+                    ? "🎄✨ 24.–25. DEZEMBER • HEILIGABEND & WEIHNACHTEN"
+                    : locale === "it"
+                    ? "🎄✨ 24–25 DICEMBRE • VIGILIA E NATALE"
+                    : locale === "pt"
+                    ? "🎄✨ 24–25 DE DEZEMBRO • VÉSPERA E NATAL"
+                    : locale === "ko"
+                    ? "🎄✨ 12월 24–25일 • 크리스마스 이브 & 크리스마스"
+                    : locale === "ar"
+                    ? "🎄✨ 24–25 ديسمبر • ليلة وعيد الميلاد المجيد"
+                    : "🎄✨ DECEMBER 24–25 • CHRISTMAS EVE & CHRISTMAS"}
+                </span>
+
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white leading-tight mb-3">
+                  {locale === "tr" ? (
+                    <>
+                      {`Barış, Umut ve Dayanışmanın Evrensel Işığıyla:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-emerald-200 to-rose-200">
+                        {`Tüm Dünyaya Mutlu Noeller! 🎄✨`}
+                      </span>
+                    </>
+                  ) : locale === "es" ? (
+                    <>
+                      {`Con la Luz Universal de la Paz, la Esperanza y la Unión:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-emerald-200 to-rose-200">
+                        {`¡Feliz Navidad a Todo el Mundo! 🎄✨`}
+                      </span>
+                    </>
+                  ) : locale === "fr" ? (
+                    <>
+                      {`Sous la Lumière Universelle de la Paix, de l'Espoir et du Partage :`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-emerald-200 to-rose-200">
+                        {`Joyeux Noël au Monde Entier ! 🎄✨`}
+                      </span>
+                    </>
+                  ) : locale === "de" ? (
+                    <>
+                      {`Im Universellen Licht von Frieden, Hoffnung und Zusammenhalt:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-emerald-200 to-rose-200">
+                        {`Frohe Weihnachten in Aller Welt! 🎄✨`}
+                      </span>
+                    </>
+                  ) : locale === "it" ? (
+                    <>
+                      {`Nella Luce Universale di Pace, Speranza e Unione:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-emerald-200 to-rose-200">
+                        {`Buon Natale a Tutto il Mondo! 🎄✨`}
+                      </span>
+                    </>
+                  ) : locale === "pt" ? (
+                    <>
+                      {`Com a Luz Universal da Paz, da Esperança e da União:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-emerald-200 to-rose-200">
+                        {`Feliz Natal a Todo o Mundo! 🎄✨`}
+                      </span>
+                    </>
+                  ) : locale === "ko" ? (
+                    <>
+                      {`평화와 희망, 따뜻한 연대의 보편적 빛과 함께:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-emerald-200 to-rose-200">
+                        {`전 세계 모든 분들께 메리 크리스마스! 🎄✨`}
+                      </span>
+                    </>
+                  ) : locale === "ar" ? (
+                    <>
+                      {`بنور السلام والأمل والأخوّة الإنسانية حول العالم:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-emerald-200 to-rose-200">
+                        {`أطيب التمنيات بمناسبة عيد الميلاد المجيد! 🎄✨`}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      {`In the Universal Spirit of Peace, Hope & Togetherness:`}
+                      <br />
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-emerald-200 to-rose-200">
+                        {`Merry Christmas to All Around the World! 🎄✨`}
+                      </span>
+                    </>
+                  )}
+                </h2>
+
+                <p className="text-sm sm:text-base text-zinc-200 leading-relaxed mb-4 max-w-[595px]">
+                  {locale === "tr" ? (
+                    "Kültürleri ve coğrafyaları aşan sevgi, paylaşım ve barış duygularıyla Noel'i kutlayan tüm dostlarımızın ve kullanıcılarımızın Noel Arifesi ve Noel Günü'nü en içten dileklerimizle kutluyoruz. Sporun, bilginin ve dostluğun birleştirici ruhuyla dünyanın dört bir yanındaki her eve sağlık, huzur, umut ve mutluluk diliyoruz."
+                  ) : locale === "es" ? (
+                    "Enviamos nuestros más cálidos deseos a todas las personas y comunidades que celebran la Nochebuena y la Navidad en todo el mundo. Más allá de fronteras y culturas, que el espíritu universal de paz, solidaridad, salud y alegría compartida ilumine cada hogar."
+                  ) : locale === "fr" ? (
+                    "Nous adressons nos vœux les plus chaleureux à toutes celles et ceux qui célèbrent Noël à travers le monde. Au-delà des frontières et des cultures, que l'esprit universel de paix, de bienveillance, d'espoir et de fraternité illumine chaque foyer."
+                  ) : locale === "de" ? (
+                    "Wir senden allen Menschen, die weltweit Weihnachten feiern, unsere herzlichsten Grüße. Über alle Grenzen und Kulturen hinweg wünschen wir jedem Zuhause Frieden, Gesundheit, Hoffnung, Wärme und gemeinsame Freude."
+                  ) : locale === "it" ? (
+                    "Rivolgiamo i nostri auguri più sinceri a tutti coloro che celebrano il Natale in ogni parte del mondo. Oltre ogni confine e cultura, che lo spirito universale di pace, solidarietà, speranza e serenità illumini ogni casa."
+                  ) : locale === "pt" ? (
+                    "Enviamos nossos mais calorosos votos a todos que celebram o Natal pelo mundo. Além de fronteiras e culturas, que o espírito universal de paz, solidariedade, saúde, esperança e alegria compartilhada ilumine cada lar."
+                  ) : locale === "ko" ? (
+                    "전 세계 곳곳에서 크리스마스를 맞이하는 모든 분들께 따뜻한 축하의 마음을 전합니다. 국경과 문화를 넘어 평화와 나눔, 희망과 건강이 모든 가정에 가득하길 기원합니다."
+                  ) : locale === "ar" ? (
+                    "نتقدم بأصدق التهاني وأطيب التمنيات لكل من يحتفل بعيد الميلاد المجيد في شتى أنحاء العالم. بعيداً عن كل الحدود، نتمنى أن يعمّ السلام والمحبة والأمل والصحة والخير كل بيت وكل إنسان."
+                  ) : (
+                    "Sending our warmest wishes to everyone celebrating Christmas Eve and Christmas around the globe. Beyond borders and cultures, may the universal spirit of peace, kindness, hope, and togetherness brighten every home and bring health and joy to all."
+                  )}
+                </p>
+
+                {/* Universal Peace & Togetherness Quote Block */}
+                <div className="relative border-l-2 border-amber-400/85 pl-4 py-2.5 bg-amber-500/10 rounded-r-xl max-w-[595px] text-left">
+                  <p className="text-xs sm:text-sm font-semibold italic text-amber-100 leading-snug">
+                    {locale === "tr"
+                      ? "\"Barış, nezaket ve umut; dünyanın her köşesinde aynı sıcaklıkla anlaşılan evrensel dildir.\""
+                      : locale === "es"
+                      ? "\"La paz, la bondad y la esperanza son el lenguaje universal que une corazones en cada rincón del mundo.\""
+                      : locale === "fr"
+                      ? "\"La paix, la bienveillance et l'espoir forment le langage universel qui unit les cœurs aux quatre coins du monde.\""
+                      : locale === "de"
+                      ? "\"Frieden, Güte und Hoffnung sind die universelle Sprache, die Menschen in aller Welt miteinander verbindet.\""
+                      : locale === "it"
+                      ? "\"La pace, la gentilezza e la speranza sono il linguaggio universale che unisce i cuori in ogni angolo del mondo.\""
+                      : locale === "pt"
+                      ? "\"A paz, a bondade e a esperança são a linguagem universal que une corações em todos os cantos do mundo.\""
+                      : locale === "ko"
+                      ? "\"평화와 따뜻함, 그리고 희망은 세상 모든 곳에서 통하는 보편의 언어입니다.\""
+                      : locale === "ar"
+                      ? "\"السلام واللطف والأمل هي اللغة الإنسانية العالمية التي تجمع القلوب في كل أنحاء العالم.\""
+                      : "\"Peace, kindness, and hope are the universal language that brings hearts together in every corner of the world.\""}
+                  </p>
+                  <span className="block text-[10px] font-black tracking-widest text-amber-300 uppercase mt-2">
+                    {"— MERRY CHRISTMAS • PEACE, HOPE & UNITY • 24–25 DEC 2026 • STATMATİK"}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* 17 Aralık Tunus Devrim ve Gençlik Günü (Tunisia Revolution and Youth Day • عيد الثورة والشباب) Banner */}
         {(activeBanners.includes("tunisia_revolution") || activeBanners.includes("tunisia_youth") || activeBanners.includes("17aralik") || activeBanners.includes("tunus_devrim")) && (
